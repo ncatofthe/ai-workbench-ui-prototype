@@ -1,0 +1,38 @@
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-4) var(--space-16);
+  padding: var(--space-12) var(--space-16);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-text-primary);
+  font-size: var(--fs-body);
+  font-weight: 550;
+}
+
+.optionalTag {
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+}
+
+.detail {
+  grid-column: 1 / -1;
+  color: var(--color-text-secondary);
+  font-size: var(--fs-secondary);
+  line-height: 1.5;
+}
+
+.checkingLabel {
+  color: var(--color-text-muted);
+}

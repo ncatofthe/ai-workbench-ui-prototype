@@ -1,0 +1,97 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.roleMark {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--role-color);
+  flex-shrink: 0;
+}
+
+.role {
+  font-size: var(--fs-body-lg);
+  font-weight: 650;
+  color: var(--role-color);
+}
+
+.section {
+  margin-top: var(--space-20);
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.section:first-of-type {
+  margin-top: var(--space-16);
+}
+
+.sectionLabel {
+  display: block;
+  margin-bottom: var(--space-8);
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.field {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding: var(--space-4) 0;
+  font-size: var(--fs-secondary);
+}
+
+.fieldLabel {
+  color: var(--color-text-muted);
+}
+
+.fieldValue {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  text-align: right;
+}
+
+.fieldValueMuted {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.workTitle {
+  color: var(--color-text-primary);
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+
+.workId {
+  margin-top: 2px;
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-family: var(--font-mono);
+}
+
+.routingNote {
+  margin-top: var(--space-8);
+  padding: var(--space-8) var(--space-12);
+  border-left: 2px solid var(--color-accent-cyan);
+  background: rgba(56, 205, 227, 0.05);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+}
+
+.costKind {
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+}
+
+.costAmount {
+  color: var(--color-text-primary);
+  font-size: var(--fs-section);
+  font-weight: 650;
+}

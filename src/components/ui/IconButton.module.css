@@ -1,0 +1,32 @@
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface-1);
+  color: var(--color-text-secondary);
+  transition: background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.iconButton:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-surface-2);
+}
+
+.iconButton.active {
+  color: var(--color-accent-cyan);
+  border-color: rgba(56, 205, 227, 0.35);
+  background: rgba(56, 205, 227, 0.08);
+}
+
+.iconButton svg {
+  width: 17px;
+  height: 17px;
+}

@@ -1,0 +1,88 @@
+.card {
+  padding: var(--space-12);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface-2);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.path {
+  color: var(--color-text-primary);
+  font-size: var(--fs-secondary);
+  font-family: var(--font-mono);
+  word-break: break-all;
+}
+
+.changeType {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-4);
+  font-size: var(--fs-meta);
+}
+
+.actorRole {
+  color: var(--role-color);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.actorManual {
+  color: var(--color-text-muted);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.workItem,
+.revision {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+}
+
+.stats {
+  display: flex;
+  gap: var(--space-8);
+  margin-top: var(--space-4);
+  font-size: var(--fs-meta);
+  font-family: var(--font-mono);
+}
+
+.additions {
+  color: var(--color-state-success);
+}
+
+.deletions {
+  color: var(--color-state-danger);
+}
+
+.impactList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.impactChip {
+  padding: 2px var(--space-8);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-meta);
+}

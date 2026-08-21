@@ -1,0 +1,114 @@
+.row {
+  display: flex;
+  margin-bottom: var(--space-12);
+}
+
+.rowOwner {
+  justify-content: flex-end;
+}
+
+.bubble {
+  max-width: 72%;
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 2px;
+  background: var(--color-bg-surface-2);
+}
+
+.rowOwner .bubble {
+  border-radius: var(--radius-md) var(--radius-md) 2px var(--radius-md);
+  border-color: rgba(56, 205, 227, 0.25);
+  background: rgba(56, 205, 227, 0.06);
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  margin-bottom: var(--space-4);
+}
+
+.author {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.roleAuthor {
+  color: var(--role-color, var(--color-text-secondary));
+}
+
+.time {
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+}
+
+.target {
+  color: var(--color-accent-cyan);
+  font-size: var(--fs-meta);
+}
+
+.content {
+  color: var(--color-text-primary);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.pending {
+  opacity: 0.6;
+}
+
+.interpretation {
+  margin-top: var(--space-8);
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface-1);
+}
+
+.interpretationLabel {
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.areaList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.areaChip {
+  padding: 2px var(--space-8);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-meta);
+}
+
+.decisionNote {
+  margin-top: var(--space-8);
+  color: var(--color-state-warning);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+}
+
+.openDecision {
+  margin-top: var(--space-8);
+  padding: 4px var(--space-8);
+  border: 1px solid rgba(241, 184, 75, 0.4);
+  border-radius: var(--radius-sm);
+  color: var(--color-state-warning);
+  font-size: var(--fs-meta);
+  font-weight: 650;
+}
+
+.openDecision:hover {
+  background: rgba(241, 184, 75, 0.08);
+}

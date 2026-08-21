@@ -1,0 +1,116 @@
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: var(--fs-title);
+  font-weight: 620;
+}
+
+.document {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  padding: var(--space-24);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface-1);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.sectionLabel {
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.objective {
+  color: var(--color-text-primary);
+  font-size: var(--fs-body-lg);
+  line-height: 1.6;
+}
+
+.productSummary {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-body);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+
+.list li {
+  padding-left: var(--space-16);
+  position: relative;
+}
+
+.list li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 9px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+}
+
+.empty {
+  color: var(--color-text-muted);
+  font-size: var(--fs-body);
+}
+
+.questions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.footerHint {
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+}
+
+.spacer {
+  flex: 1;
+}

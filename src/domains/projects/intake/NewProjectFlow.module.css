@@ -1,0 +1,7 @@
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  max-width: 760px;
+  margin: 0 auto;
+}

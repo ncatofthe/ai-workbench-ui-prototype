@@ -1,0 +1,94 @@
+.blocksNote {
+  margin-bottom: var(--space-4);
+  color: var(--color-state-warning);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.workRef {
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-family: var(--font-mono);
+}
+
+.submittedBy {
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-meta);
+}
+
+.section {
+  margin-top: var(--space-16);
+}
+
+.sectionLabel {
+  display: block;
+  margin-bottom: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sectionText {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-secondary);
+  line-height: 1.55;
+}
+
+.evidenceList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.evidenceRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface-2);
+}
+
+.evidenceTitle {
+  flex: 1;
+  color: var(--color-text-primary);
+  font-size: var(--fs-secondary);
+}
+
+.evidenceFreshness {
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-family: var(--font-mono);
+}
+
+.evidenceMissing {
+  color: var(--color-text-muted);
+  font-size: var(--fs-secondary);
+  font-style: italic;
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-8);
+  margin-top: var(--space-24);
+}
+
+.blockedReason {
+  margin-top: var(--space-8);
+  color: var(--color-state-warning);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+}
+
+.resolvedNote {
+  margin-top: var(--space-16);
+  color: var(--color-state-success);
+  font-size: var(--fs-secondary);
+  font-weight: 600;
+}

@@ -1,0 +1,87 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-12);
+  border: 1px solid rgba(241, 184, 75, 0.35);
+  border-radius: var(--radius-md);
+  background: rgba(241, 184, 75, 0.05);
+  text-align: left;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    background var(--duration-fast) var(--ease-standard);
+}
+
+.card:hover {
+  border-color: rgba(241, 184, 75, 0.6);
+  background: rgba(241, 184, 75, 0.09);
+}
+
+.card.nonBlocking {
+  border-color: var(--color-border-subtle);
+  background: var(--color-bg-surface-2);
+}
+
+.card.nonBlocking:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-surface-3);
+}
+
+.kind {
+  color: var(--color-state-warning);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.nonBlocking .kind {
+  color: var(--color-text-muted);
+}
+
+.title {
+  color: var(--color-text-primary);
+  font-size: var(--fs-secondary);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: var(--space-4);
+  color: var(--color-accent-cyan);
+  font-size: var(--fs-meta);
+  font-weight: 650;
+}
+
+/* Control density only — same OwnerInboxItemView, no separate Control
+   data path. See AgentCard.module.css for the identical pattern. */
+.extra {
+  display: none;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+[data-density='control'] .extra {
+  display: flex;
+}
+
+.extraChip {
+  padding: 2px var(--space-6);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+}

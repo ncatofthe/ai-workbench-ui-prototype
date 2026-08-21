@@ -1,0 +1,60 @@
+.studioShell {
+  --studio-gap: var(--space-12);
+  --studio-timeline-height: 120px;
+
+  display: grid;
+  grid-template-columns: minmax(220px, 260px) minmax(0, 1fr) minmax(240px, 280px);
+  grid-template-rows: minmax(0, 1fr) var(--studio-timeline-height);
+  grid-template-areas: 'pulse workspace rail' 'timeline timeline timeline';
+  gap: var(--studio-gap);
+  height: 100%;
+}
+
+.pulse {
+  grid-area: pulse;
+  min-height: 0;
+  overflow: auto;
+}
+
+.workspace {
+  grid-area: workspace;
+  min-width: 0;
+  min-height: 0;
+}
+
+.rail {
+  grid-area: rail;
+  min-height: 0;
+  overflow: auto;
+}
+
+.timeline {
+  grid-area: timeline;
+  min-height: 0;
+}
+
+/*
+  Control Room: same 4 zones, tighter — never extra panels, per UI-3 spec
+  ("не добавлять лишние панели только чтобы Control выглядел мощнее").
+*/
+[data-density='control'] .studioShell {
+  --studio-gap: var(--space-8);
+  --studio-timeline-height: 96px;
+}
+
+/*
+  Focus: Workspace is the only zone left. Pulse/Rail/Timeline carry no
+  unique reachable controls yet (UI-3 is a layout slice — everything in
+  them is a neutral placeholder), so hiding them loses no navigation.
+*/
+[data-density='focus'] .studioShell {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: 'workspace';
+}
+
+[data-density='focus'] .pulse,
+[data-density='focus'] .rail,
+[data-density='focus'] .timeline {
+  display: none;
+}

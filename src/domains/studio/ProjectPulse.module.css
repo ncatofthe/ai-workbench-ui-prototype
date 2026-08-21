@@ -1,0 +1,81 @@
+.pulse {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  height: 100%;
+  padding: var(--space-16);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface-1);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.name {
+  font-size: var(--fs-section);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.phase {
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+}
+
+.objective {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-secondary);
+  line-height: 1.5;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.sectionLabel {
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  font-size: var(--fs-secondary);
+}
+
+.fieldLabel {
+  color: var(--color-text-muted);
+}
+
+.fieldValue {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.fieldValueMuted {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.fieldValueWarn {
+  color: var(--color-state-warning);
+}

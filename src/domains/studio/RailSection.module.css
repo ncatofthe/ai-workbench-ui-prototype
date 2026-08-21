@@ -1,0 +1,38 @@
+.heading {
+  margin: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  padding: 2px 0;
+  color: var(--color-text-secondary);
+  font-size: var(--fs-secondary);
+  font-weight: 650;
+  text-align: left;
+}
+
+.header:hover {
+  color: var(--color-text-primary);
+}
+
+.title {
+  flex: 1;
+}
+
+.chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-muted);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.panel {
+  margin-top: var(--space-8);
+}

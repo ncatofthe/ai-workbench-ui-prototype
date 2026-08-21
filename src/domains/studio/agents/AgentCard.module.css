@@ -1,0 +1,86 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-8) var(--space-12) var(--space-8) var(--space-16);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface-2);
+  text-align: left;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    background var(--duration-fast) var(--ease-standard);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: var(--space-8);
+  bottom: var(--space-8);
+  left: 0;
+  width: 3px;
+  border-radius: var(--radius-full);
+  background: var(--role-color);
+}
+
+.card:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-surface-3);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.role {
+  color: var(--role-color);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.work {
+  color: var(--color-text-primary);
+  font-size: var(--fs-secondary);
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.metaDivider {
+  opacity: 0.6;
+}
+
+.workItem {
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-family: var(--font-mono);
+}
+
+/* Control density only — see StudioShell/AgentCard.tsx comment. */
+.extra {
+  display: none;
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+}
+
+[data-density='control'] .extra {
+  display: block;
+}

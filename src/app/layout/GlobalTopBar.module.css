@@ -1,0 +1,100 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+  padding: 0 var(--space-16);
+  border-bottom: 1px solid var(--color-border-subtle);
+  background: rgba(8, 13, 19, 0.94);
+  backdrop-filter: blur(16px);
+}
+
+.projectZone {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 36px;
+  padding: 0 var(--space-12);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface-1);
+  color: var(--color-text-muted);
+  font-size: var(--fs-secondary);
+  font-weight: 550;
+}
+
+.projectZoneActive {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+  font-weight: 620;
+}
+
+/* Reserved for future Execution / Environment / Budget / Evidence / Health /
+   Lifecycle control zones once those are backed by real project state.
+   Deliberately empty in UI-0 — no skeleton placeholders, no fabricated
+   values (see UI-0 report §"Top Bar"). */
+.contextZone {
+  flex: 1;
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.ownerAttention {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 32px;
+  padding: 0 var(--space-12);
+  border: 1px solid rgba(241, 184, 75, 0.35);
+  border-radius: var(--radius-sm);
+  background: rgba(241, 184, 75, 0.08);
+  color: var(--color-state-warning);
+  font-size: var(--fs-meta);
+  font-weight: 650;
+}
+
+.ownerAttention:hover {
+  border-color: rgba(241, 184, 75, 0.6);
+  background: rgba(241, 184, 75, 0.14);
+}
+
+.ownerAttentionDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-state-warning);
+  box-shadow: 0 0 6px rgba(241, 184, 75, 0.5);
+}
+
+.densitySwitch {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 3px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface-1);
+}
+
+.densityOption {
+  height: 100%;
+  padding: 0 var(--space-12);
+  border-radius: 4px;
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-weight: 650;
+}
+
+.densityOption:hover {
+  color: var(--color-text-secondary);
+}
+
+.densityOptionActive {
+  background: var(--color-bg-surface-3);
+  color: var(--color-text-primary);
+}

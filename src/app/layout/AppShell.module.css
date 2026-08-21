@@ -1,0 +1,40 @@
+.shell {
+  --shell-sidebar-width: var(--size-sidebar);
+  --shell-content-padding: var(--space-24);
+
+  display: grid;
+  grid-template-columns: var(--shell-sidebar-width) minmax(0, 1fr);
+  min-width: 1180px;
+  height: 100vh;
+  background: var(--color-bg-canvas);
+  transition: grid-template-columns var(--duration-base) var(--ease-standard);
+}
+
+.shell[data-density='focus'] {
+  --shell-sidebar-width: var(--size-sidebar-compact);
+  --shell-content-padding: var(--space-32);
+}
+
+.shell[data-density='control'] {
+  --shell-content-padding: var(--space-16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell {
+    transition-duration: 0.01ms;
+  }
+}
+
+.main {
+  display: grid;
+  grid-template-rows: var(--size-topbar) minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+.routeOutlet {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--shell-content-padding);
+}

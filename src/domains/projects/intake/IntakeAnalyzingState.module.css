@@ -1,0 +1,62 @@
+.state {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-32) 0;
+}
+
+.title {
+  font-size: var(--fs-section);
+  font-weight: 620;
+}
+
+.milestones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.milestone {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-text-muted);
+  font-size: var(--fs-body);
+}
+
+.milestoneDone {
+  color: var(--color-text-secondary);
+}
+
+.milestoneCurrent {
+  color: var(--color-text-primary);
+  font-weight: 550;
+}
+
+.marker {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  font-size: var(--fs-meta);
+}
+
+.milestoneDone .marker {
+  border-color: var(--color-state-success);
+  color: var(--color-state-success);
+}
+
+.milestoneCurrent .marker {
+  border-color: var(--color-accent-cyan);
+}
+
+.milestoneCurrent .marker::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent-cyan);
+}
