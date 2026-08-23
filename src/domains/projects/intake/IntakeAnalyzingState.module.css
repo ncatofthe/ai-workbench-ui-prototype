@@ -50,7 +50,7 @@
 }
 
 .milestoneCurrent .marker {
-  border-color: var(--color-accent-cyan);
+  border-color: var(--color-accent-primary);
 }
 
 .milestoneCurrent .marker::after {
@@ -58,5 +58,5 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--color-accent-cyan);
+  background: var(--color-accent-primary);
 }

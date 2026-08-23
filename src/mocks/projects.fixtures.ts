@@ -24,7 +24,7 @@ export const PROJECT_FIXTURES: readonly StudioProjectView[] = [
     blockers: 1,
     activeAgents: 3,
     lastActivityAt: '2026-08-18T10:52:00Z',
-    unavailableFields: [],
+    unavailableFields: ['projectType'],
   },
 
   // 2. Waiting for owner, and activeAgents is genuinely unknown (matches
@@ -40,7 +40,7 @@ export const PROJECT_FIXTURES: readonly StudioProjectView[] = [
     ownerAttention: true,
     blockers: 2,
     lastActivityAt: '2026-08-18T09:14:00Z',
-    unavailableFields: ['phase', 'activeAgents'],
+    unavailableFields: ['phase', 'activeAgents', 'projectType'],
   },
 
   // 3. In review, acceptance is unknown (no project-wide aggregate exists
@@ -57,7 +57,7 @@ export const PROJECT_FIXTURES: readonly StudioProjectView[] = [
     blockers: 0,
     activeAgents: 1,
     lastActivityAt: '2026-08-18T08:40:00Z',
-    unavailableFields: ['acceptance'],
+    unavailableFields: ['acceptance', 'projectType'],
   },
 
   // 4. Completed — activeAgents is a real, known zero (not "unavailable").
@@ -74,7 +74,7 @@ export const PROJECT_FIXTURES: readonly StudioProjectView[] = [
     blockers: 0,
     activeAgents: 0,
     lastActivityAt: '2026-08-10T15:02:00Z',
-    unavailableFields: [],
+    unavailableFields: ['projectType'],
   },
 
   // 5. Paused — partial data, no current blockers count known.
@@ -88,7 +88,7 @@ export const PROJECT_FIXTURES: readonly StudioProjectView[] = [
     acceptance: { total: 5, satisfied: 2 },
     ownerAttention: false,
     lastActivityAt: '2026-08-05T12:00:00Z',
-    unavailableFields: ['executionMode', 'blockers', 'activeAgents'],
+    unavailableFields: ['executionMode', 'blockers', 'activeAgents', 'projectType'],
   },
 
   // 6. Archived — almost everything unavailable; the card must still be
@@ -98,7 +98,7 @@ export const PROJECT_FIXTURES: readonly StudioProjectView[] = [
     name: 'Landing Page Prototype',
     status: 'archived',
     lastActivityAt: '2026-05-22T00:00:00Z',
-    unavailableFields: ['objective', 'phase', 'executionMode', 'workItems', 'acceptance', 'ownerAttention', 'blockers', 'activeAgents'],
+    unavailableFields: ['objective', 'phase', 'executionMode', 'workItems', 'acceptance', 'ownerAttention', 'blockers', 'activeAgents', 'projectType'],
   },
 ];
 
@@ -123,6 +123,7 @@ export const PREVIEW_PROJECT_FIXTURE: StudioProjectView = {
     'blockers',
     'activeAgents',
     'lastActivityAt',
+    'projectType',
   ],
 };
 

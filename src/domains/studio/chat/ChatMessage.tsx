@@ -1,6 +1,5 @@
 import type { StudioChatMessageView } from '../../../view-models/StudioChat';
 import { roleColorVar } from '../agents/agent-role';
-import { useStudioPanelBridge } from '../use-studio-panel-bridge';
 import styles from './ChatMessage.module.css';
 
 export interface ChatMessageProps {
@@ -17,9 +16,17 @@ function formatTime(iso: string): string {
  * the structured "Detected: ..." block only ever mirrors
  * `interpretation`, which is presentation data the mock datasource
  * returned, not something this component infers from `content`.
+ *
+ * Gate I: the "Открыть решение" button that used to jump to the Owner
+ * Inbox Decision Drawer (UI-5) is removed for this shell pass — that
+ * Drawer isn't mounted anywhere in the new Studio Shell (Owner Inbox is a
+ * FUTURE slot, see GATE_I_STUDIO_SHELL_FOUNDATION_v1.md), and a button
+ * with nowhere to go is a dead button. The note itself stays — the owner
+ * still needs to know a decision is pending — and Project Pulse's
+ * "decisions requiring attention" line is the honest current path to see
+ * that fact acted on.
  */
 export function ChatMessage({ message }: ChatMessageProps) {
-  const { requestOpenInboxItem } = useStudioPanelBridge();
   const isOwner = message.author.kind === 'owner';
   const isPending = message.status === 'sending';
   const interpretation = message.interpretation;
@@ -58,18 +65,7 @@ export function ChatMessage({ message }: ChatMessageProps) {
               </>
             )}
 
-            {interpretation.ownerInboxItemId && (
-              <>
-                <p className={styles.decisionNote}>Нужно решение владельца.</p>
-                <button
-                  type="button"
-                  className={styles.openDecision}
-                  onClick={() => requestOpenInboxItem(interpretation.ownerInboxItemId!)}
-                >
-                  Открыть решение
-                </button>
-              </>
-            )}
+            {interpretation.ownerInboxItemId && <p className={styles.decisionNote}>Нужно решение владельца.</p>}
           </div>
         )}
       </div>

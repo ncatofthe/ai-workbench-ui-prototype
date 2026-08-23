@@ -1,0 +1,59 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--color-bg-canvas);
+}
+
+.statusBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-16);
+  border-bottom: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-surface-2);
+  font-family: var(--font-mono);
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-text-muted);
+}
+
+.status_connected,
+.status_running {
+  background: var(--color-state-success);
+}
+
+.status_exited {
+  background: var(--color-state-warning);
+}
+
+.statusLabel {
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-weight: 650;
+  letter-spacing: 0.06em;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: var(--space-24);
+  overflow: auto;
+}
+
+/* Interaction & UX Systems Remediation R2.1 §5 — measured via
+   ResizeObserver, not viewport height. A short docked Terminal (e.g.
+   tiled beneath Chat) shouldn't spend most of its height on padding
+   around a short unavailable notice. */
+[data-panel-height='short'] .body {
+  padding: var(--space-12);
+  align-items: flex-start;
+}

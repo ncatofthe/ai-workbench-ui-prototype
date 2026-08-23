@@ -32,7 +32,7 @@ function topSeverityLine(counts: Record<RiskSeverity, number>): string {
 export function RisksSection({ projectId }: RisksSectionProps) {
   const query = useRisksQuery(projectId);
   const agentsQuery = useProjectAgentsQuery(projectId);
-  const { requestOpenAgent, requestDraftPrefill } = useStudioPanelBridge();
+  const { requestOpenSurface, requestDraftPrefill } = useStudioPanelBridge();
   const [open, setOpen] = useState(false);
 
   const active = query.data ? activeRisks(query.data) : [];
@@ -41,7 +41,7 @@ export function RisksSection({ projectId }: RisksSectionProps) {
 
   function handleOpenRelatedWork(agentId: string) {
     setOpen(false);
-    requestOpenAgent(agentId);
+    requestOpenSurface({ kind: 'agent', id: agentId });
   }
 
   function handleDiscuss(risk: RiskView) {

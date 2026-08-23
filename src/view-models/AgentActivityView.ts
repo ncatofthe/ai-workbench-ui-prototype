@@ -97,6 +97,25 @@ export type AgentCost =
   | { readonly kind: 'unknown' }
   | { readonly kind: 'estimated' | 'provider_reported_actual'; readonly amount: number };
 
+/**
+ * Gate I's "Ход работы" (work log) — a shallow, safe OPERATIONAL summary,
+ * explicitly not "chain of thought" (see Gate I spec §8: "Не использовать
+ * literal chain of thought"). Every field here is a literal record of what
+ * happened (a file changed, a test count, a QA finding) or, for
+ * `explanation`, a one-line restatement of what the agent is doing — never
+ * a reasoning trace, never an invented causal link. `currentStep` overlaps
+ * in spirit with `currentAction` but is allowed to be a fuller sentence
+ * (currentAction is the compact card label; currentStep is the work-log
+ * lede) — kept as two fields rather than reusing one, since collapsing
+ * them would force either the card or the log to read awkwardly.
+ */
+export interface AgentWorkLogView {
+  readonly currentStep?: string;
+  readonly recentActions?: readonly string[];
+  readonly blocker?: string;
+  readonly explanation?: string;
+}
+
 export type OptionalAgentField =
   | 'workItem'
   | 'currentAction'
@@ -108,7 +127,8 @@ export type OptionalAgentField =
   | 'attempt'
   | 'routingReason'
   | 'cost'
-  | 'lastActivityAt';
+  | 'lastActivityAt'
+  | 'workLog';
 
 export interface AgentActivityView {
   readonly id: string;
@@ -134,6 +154,8 @@ export interface AgentActivityView {
   readonly cost?: AgentCost;
 
   readonly lastActivityAt?: string;
+
+  readonly workLog?: AgentWorkLogView;
 
   readonly unavailableFields: readonly OptionalAgentField[];
 }

@@ -32,7 +32,7 @@
 }
 
 .input:focus-visible {
-  border-color: var(--color-accent-cyan);
+  border-color: var(--color-accent-primary);
 }
 
 .fieldError {

@@ -50,7 +50,7 @@
 .footer {
   align-self: flex-end;
   margin-top: var(--space-4);
-  color: var(--color-accent-cyan);
+  color: var(--color-accent-primary);
   font-size: var(--fs-meta);
   font-weight: 650;
 }

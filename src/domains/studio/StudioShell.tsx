@@ -1,9 +1,8 @@
 import type { StudioProjectView } from '../../view-models/StudioProjectView';
 import { ProjectPulse } from './ProjectPulse';
-import { ControlRail } from './ControlRail';
-import { TimelineShell } from './TimelineShell';
-import { Workspace } from './workspace/Workspace';
-import { StudioPanelBridgeProvider } from './StudioPanelBridgeProvider';
+import { StudioDockWorkspace } from './workspace/StudioDockWorkspace';
+import { AgentFlowBand } from './agents/AgentFlowBand';
+import { FlightRecorderBand } from './FlightRecorderBand';
 import styles from './StudioShell.module.css';
 
 export interface StudioShellProps {
@@ -11,33 +10,43 @@ export interface StudioShellProps {
 }
 
 /**
- * Pure composition: Project Pulse | Workspace | Control Rail, Timeline
- * below. Density behavior lives entirely in StudioShell.module.css via
- * the ancestor `data-density` attribute AppShell already sets — no JS
- * density branching here. StudioPanelBridgeProvider is keyed by project
- * id so switching projects never leaks one project's Discuss draft /
- * open-decision signal into another's.
+ * Gate I Final App Shell: Chat left StudioShell entirely — it's now a
+ * globally dockable panel owned by AppShell/DockManager (see
+ * domains/app/GlobalChatPanel.tsx, dock/DockManager.tsx). StudioShell is
+ * just another DockManager CENTER consumer now, not a second shell with
+ * its own Chat ownership — see GATE_I_FINAL_APP_SHELL_DOCKING_CHAT_v1.md
+ * §1. `StudioPanelBridgeProvider` moved up to AppShell for the same
+ * reason (Chat and Studio's Agent Inspector must share one bridge
+ * instance regardless of where either currently renders).
+ *
+ * Remaining layout: Project Pulse | Workspace (top row, 2 columns — was
+ * 3 with Chat), Agent Flow band, Flight Recorder band below. NAV is the
+ * existing GlobalSidebar, one level up in AppShell.
+ *
+ * Owner Inbox / Review Queue / Evidence / Risks (UI-5..UI-9) remain
+ * FUTURE slots, unmounted here — unchanged from the Studio Shell
+ * Foundation pass. Workbench Assistant is now real again, but as a
+ * *global* dockable panel (GlobalAssistantPanel), not a Studio Rail
+ * section — it is not re-added to this component.
  */
 export function StudioShell({ project }: StudioShellProps) {
   return (
-    <StudioPanelBridgeProvider key={project.id}>
-      <div className={styles.studioShell}>
-        <aside className={styles.pulse} aria-label="Project Pulse">
-          <ProjectPulse project={project} />
-        </aside>
+    <div className={styles.studioShell}>
+      <aside className={styles.pulse} aria-label="Project Pulse">
+        <ProjectPulse project={project} />
+      </aside>
 
-        <section className={styles.workspace} aria-label="Workspace">
-          <Workspace projectId={project.id} />
-        </section>
+      <section className={styles.workspace} aria-label="Workspace">
+        <StudioDockWorkspace />
+      </section>
 
-        <aside className={styles.rail} aria-label="Control Rail">
-          <ControlRail projectId={project.id} />
-        </aside>
-
-        <section className={styles.timeline} aria-label="Activity Timeline">
-          <TimelineShell />
-        </section>
+      <div className={styles.agentFlow}>
+        <AgentFlowBand projectId={project.id} />
       </div>
-    </StudioPanelBridgeProvider>
+
+      <div className={styles.flightRecorder}>
+        <FlightRecorderBand />
+      </div>
+    </div>
   );
 }

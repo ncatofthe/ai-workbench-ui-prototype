@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Button } from '../../../components/ui/Button';
 import { useProjectAgentsQuery } from '../agents/useProjectAgentsQuery';
+import { usePanelSizeClass } from '../../app/use-panel-size-class';
 import { useChatMessagesQuery } from './useChatMessagesQuery';
 import { useSendMessageMutation } from './useSendMessageMutation';
 import { deriveChatTargets } from './chat-target';
@@ -23,6 +24,7 @@ export function StudioChatPanel({ projectId }: StudioChatPanelProps) {
   const agentsQuery = useProjectAgentsQuery(projectId);
   const sendMutation = useSendMessageMutation(projectId);
   const conversationRef = useRef<HTMLDivElement>(null);
+  const [sizeRef, sizeClass] = usePanelSizeClass<HTMLDivElement>();
 
   const messages = messagesQuery.data ?? [];
   const targets = deriveChatTargets(agentsQuery.data ?? []);
@@ -37,7 +39,7 @@ export function StudioChatPanel({ projectId }: StudioChatPanelProps) {
   }, [messages.length, sendMutation.isPending]);
 
   return (
-    <div className={styles.panel}>
+    <div ref={sizeRef} className={styles.panel} data-panel-width={sizeClass.width} data-panel-height={sizeClass.height}>
       {messagesQuery.isError ? (
         <div className={styles.errorNotice} role="alert">
           <span className={styles.errorText}>Не удалось загрузить переписку.</span>

@@ -21,16 +21,18 @@ export interface AgentFlowSectionProps {
 export function AgentFlowSection({ projectId }: AgentFlowSectionProps) {
   const query = useProjectAgentsQuery(projectId);
   const [selectedAgent, setSelectedAgent] = useState<AgentActivityView | null>(null);
-  const { openAgentId, consumeOpenAgent } = useStudioPanelBridge();
+  const { openSurfaceRequest, consumeOpenSurface } = useStudioPanelBridge();
 
   // Workbench Assistant's "[Open X agent]" source link → this same real
   // Inspector Drawer, never a duplicate agent-detail view inside Assistant.
+  // Gate I: generic OpenSurfaceRequest (contracts/open-surface.ts) — this
+  // component only reacts to `kind: 'agent'` requests, same as before.
   useEffect(() => {
-    if (!openAgentId || !query.data) return;
-    const agent = query.data.find((entry) => entry.id === openAgentId);
+    if (!openSurfaceRequest || openSurfaceRequest.kind !== 'agent' || !query.data) return;
+    const agent = query.data.find((entry) => entry.id === openSurfaceRequest.id);
     if (agent) setSelectedAgent(agent);
-    consumeOpenAgent();
-  }, [openAgentId, query.data, consumeOpenAgent]);
+    consumeOpenSurface();
+  }, [openSurfaceRequest, query.data, consumeOpenSurface]);
 
   return (
     <>

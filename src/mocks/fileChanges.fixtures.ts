@@ -17,6 +17,7 @@ const SEED_FILE_CHANGES: Readonly<Record<string, readonly FileChangeView[]>> = {
       actorRole: 'backend',
       revisionTo: '121',
       impact: ['Contract affected', 'Tests affected'],
+      evidenceRef: 'ev-backend-tests',
       unavailableFields: ['revisionFrom'],
     },
     {
@@ -28,7 +29,7 @@ const SEED_FILE_CHANGES: Readonly<Record<string, readonly FileChangeView[]>> = {
       workItem: { id: '184', title: 'Booking flow UI' },
       actorRole: 'frontend',
       revisionTo: '121',
-      unavailableFields: ['revisionFrom', 'impact'],
+      unavailableFields: ['revisionFrom', 'impact', 'evidenceRef'],
     },
     {
       id: 'diff-booking-form-mobile',
@@ -39,7 +40,7 @@ const SEED_FILE_CHANGES: Readonly<Record<string, readonly FileChangeView[]>> = {
       workItem: { id: '184', title: 'Booking flow UI' },
       actorRole: 'frontend',
       revisionTo: '121',
-      unavailableFields: ['revisionFrom', 'impact'],
+      unavailableFields: ['revisionFrom', 'impact', 'evidenceRef'],
     },
     {
       id: 'diff-architecture-notes',
@@ -49,7 +50,7 @@ const SEED_FILE_CHANGES: Readonly<Record<string, readonly FileChangeView[]>> = {
       deletions: 1,
       actorRole: 'manual',
       revisionTo: '121',
-      unavailableFields: ['revisionFrom', 'workItem', 'impact'],
+      unavailableFields: ['revisionFrom', 'workItem', 'impact', 'evidenceRef'],
     },
   ],
 };

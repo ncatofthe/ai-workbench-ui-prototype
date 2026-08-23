@@ -29,8 +29,8 @@
 }
 
 .stepCurrent .index {
-  border-color: var(--color-accent-cyan);
-  color: var(--color-accent-cyan);
+  border-color: var(--color-accent-primary);
+  color: var(--color-accent-primary);
 }
 
 .connector {

@@ -15,11 +15,10 @@ export interface AssistantAnswerCardProps {
  * changes when a new answer lands (on submit), never per keystroke.
  */
 export function AssistantAnswerCard({ question, answer }: AssistantAnswerCardProps) {
-  const { requestOpenAgent, requestOpenInboxItem } = useStudioPanelBridge();
+  const { requestOpenSurface } = useStudioPanelBridge();
 
   function handleSource(source: AssistantSourceRefView) {
-    if (source.kind === 'agent') requestOpenAgent(source.targetId);
-    else requestOpenInboxItem(source.targetId);
+    requestOpenSurface({ kind: source.kind, id: source.targetId });
   }
 
   return (

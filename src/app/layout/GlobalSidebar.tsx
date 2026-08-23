@@ -2,24 +2,21 @@ import { NavLink } from 'react-router-dom';
 import { Icon } from '../../components/icons/Icon';
 import { Divider } from '../../components/ui/Divider';
 import type { Density } from '../density-context';
-import type { IconName } from '../../components/icons/Icon';
+import type { ModuleDescriptor } from '../../contracts/module-registry';
+import { navModuleGroups, visibleNavModules } from '../../contracts/module-registry';
 import styles from './GlobalSidebar.module.css';
 
-interface NavEntry {
-  to: string;
-  label: string;
-  icon: IconName;
-}
-
-const PRIMARY_NAV: NavEntry[] = [
-  { to: '/projects', label: 'Проекты', icon: 'projects' },
-  { to: '/studio', label: 'Studio', icon: 'studio' },
-  { to: '/agents', label: 'Агенты', icon: 'agents' },
-  { to: '/skills', label: 'Навыки', icon: 'skills' },
-  { to: '/journal', label: 'Журнал', icon: 'journal' },
-];
-
-const SETTINGS_NAV: NavEntry = { to: '/settings', label: 'Настройки', icon: 'settings' };
+/**
+ * Gate I Dense Product Completion, Part A: renders the FULL mature IA via
+ * `navModuleGroups()` — group headers (Студия/Ресурсы/Контроль/Компания/
+ * Система) with every module that has a route, including the 6 FUTURE
+ * ones (Операции/Возможности/Клиенты/Заказы/Финансы/Технологии), each
+ * marked with a restrained "Future" tag rather than hidden — the same
+ * honesty pattern `SettingsShell` already established for its 14 future
+ * sections. Settings stays pinned in the footer, unchanged.
+ */
+const groups = navModuleGroups();
+const settingsModule = visibleNavModules().find((module) => module.id === 'settings');
 
 export interface GlobalSidebarProps {
   density: Density;
@@ -45,35 +42,40 @@ export function GlobalSidebar({ density }: GlobalSidebarProps) {
         </span>
       </a>
 
-      <nav className={styles.nav}>
-        {PRIMARY_NAV.map((entry) => (
-          <NavItem key={entry.to} entry={entry} compact={compact} />
+      <div className={styles.scroll}>
+        {groups.map((group) => (
+          <nav key={group.group} className={styles.nav} aria-label={group.label}>
+            {!compact && <span className={styles.groupLabel}>{group.label}</span>}
+            {group.modules.map((module) => (
+              <NavItem key={module.id} module={module} compact={compact} />
+            ))}
+          </nav>
         ))}
-      </nav>
-
-      <div className={styles.spacer} />
+      </div>
 
       <div className={styles.footer}>
         <Divider />
         <nav className={styles.nav} aria-label="Настройки">
-          <NavItem entry={SETTINGS_NAV} compact={compact} />
+          {settingsModule && <NavItem module={settingsModule} compact={compact} />}
         </nav>
       </div>
     </aside>
   );
 }
 
-function NavItem({ entry, compact }: { entry: NavEntry; compact: boolean }) {
+function NavItem({ module, compact }: { module: ModuleDescriptor; compact: boolean }) {
+  const future = module.state === 'FUTURE';
   return (
     <NavLink
-      to={entry.to}
-      title={compact ? entry.label : undefined}
+      to={module.route!}
+      title={compact ? module.label : undefined}
       className={({ isActive }) =>
-        [styles.navItem, isActive ? styles.navItemActive : ''].filter(Boolean).join(' ')
+        [styles.navItem, isActive ? styles.navItemActive : '', future ? styles.navItemFuture : ''].filter(Boolean).join(' ')
       }
     >
-      <Icon name={entry.icon} />
-      <span className={styles.navLabel}>{entry.label}</span>
+      <Icon name={module.icon!} />
+      <span className={styles.navLabel}>{module.label}</span>
+      {future && !compact && <span className={styles.futureTag}>Future</span>}
     </NavLink>
   );
 }

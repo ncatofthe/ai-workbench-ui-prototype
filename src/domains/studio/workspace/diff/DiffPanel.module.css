@@ -52,9 +52,9 @@
 }
 
 .filterButtonActive {
-  border-color: var(--color-accent-cyan);
+  border-color: var(--color-accent-primary);
   background: rgba(56, 205, 227, 0.08);
-  color: var(--color-accent-cyan);
+  color: var(--color-accent-primary);
 }
 
 .list {

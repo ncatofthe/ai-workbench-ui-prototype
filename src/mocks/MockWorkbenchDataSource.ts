@@ -9,6 +9,9 @@ import type { IntakeSourceType, ProjectIntakeDraft } from '../view-models/Projec
 import type { ProjectIntakeAnalysisView } from '../view-models/ProjectBrief';
 import type { PreflightView } from '../view-models/Preflight';
 import type { AgentActivityView } from '../view-models/AgentActivityView';
+import type { AgentRosterEntryView } from '../view-models/AgentRosterEntryView';
+import type { RuntimeCatalogEntryView } from '../view-models/RuntimeCatalogEntryView';
+import { aggregateRuntimes } from '../domains/agents/agent-roster-selectors';
 import type { SendStudioMessageRequest, StudioChatMessageView } from '../view-models/StudioChat';
 import type { OwnerInboxDecision, OwnerInboxItemView } from '../view-models/OwnerInboxItem';
 import type { EvidenceView } from '../view-models/EvidenceView';
@@ -16,6 +19,7 @@ import type { ReviewDecision, ReviewItemView } from '../view-models/ReviewItem';
 import type { RiskView } from '../view-models/RiskView';
 import type { TestRunView } from '../view-models/TestRunView';
 import type { FileChangeView } from '../view-models/FileChangeView';
+import type { PortfolioAttentionSummaryView, PortfolioBlockingProjectRef } from '../view-models/PortfolioAttention';
 import { findProjectFixtureById, PROJECT_FIXTURES } from './projects.fixtures';
 import { INTAKE_ANALYSIS_FIXTURE } from './intakeAnalysis.fixtures';
 import { PREFLIGHT_FIXTURE_BLOCKED, PREFLIGHT_FIXTURE_READY } from './preflight.fixtures';
@@ -32,6 +36,7 @@ import { seedFileChangesForProject } from './fileChanges.fixtures';
 const LIST_PROJECTS_LATENCY_MS = 220;
 const GET_PROJECT_LATENCY_MS = 220;
 const LIST_AGENTS_LATENCY_MS = 260;
+const LIST_ROSTER_LATENCY_MS = 280;
 /** Long enough to see the 3 analysis milestones cycle at least once. */
 const ANALYSIS_LATENCY_MS = 1600;
 const PREFLIGHT_LATENCY_MS = 650;
@@ -83,6 +88,29 @@ export class MockWorkbenchDataSource implements WorkbenchDataSource {
 
   async listProjectAgents(projectId: string): Promise<AgentActivityView[]> {
     return delay([...findProjectAgentFixtures(projectId)], LIST_AGENTS_LATENCY_MS);
+  }
+
+  async listAgentRoster(): Promise<AgentRosterEntryView[]> {
+    const roster = PROJECT_FIXTURES.flatMap((project) =>
+      findProjectAgentFixtures(project.id).map((agent) => ({ ...agent, projectId: project.id, projectName: project.name })),
+    );
+    return delay(roster, LIST_ROSTER_LATENCY_MS);
+  }
+
+  async listAgentRuntimes(): Promise<RuntimeCatalogEntryView[]> {
+    const roster = PROJECT_FIXTURES.flatMap((project) =>
+      findProjectAgentFixtures(project.id).map((agent) => ({ ...agent, projectId: project.id, projectName: project.name })),
+    );
+    const catalog = aggregateRuntimes(roster).map(
+      (entry): RuntimeCatalogEntryView => ({
+        runtimeType: entry.name,
+        displayName: entry.name,
+        requiresExternalExecutable: true,
+        supportsWorktrees: false,
+        unavailableFields: ['version', 'executablePath', 'lastHealthCheckAt'],
+      }),
+    );
+    return delay(catalog, LIST_ROSTER_LATENCY_MS);
   }
 
   async listProjectChatMessages(projectId: string): Promise<StudioChatMessageView[]> {
@@ -173,5 +201,25 @@ export class MockWorkbenchDataSource implements WorkbenchDataSource {
 
   async listProjectFileChanges(projectId: string): Promise<FileChangeView[]> {
     return delay(seedFileChangesForProject(projectId), LIST_FILE_CHANGES_LATENCY_MS);
+  }
+
+  /**
+   * A genuine aggregate — sums each project's own real Owner Inbox
+   * fixtures (`getInboxItems`, the same store `listProjectOwnerInboxItems`
+   * reads), never a fabricated or last-viewed-only figure. This is the
+   * shape a real backend aggregate would eventually fill; the mock earns
+   * `available: true` by actually doing the aggregation, not by asserting it.
+   */
+  async listPortfolioBlockingDecisions(): Promise<PortfolioAttentionSummaryView> {
+    const byProject: PortfolioBlockingProjectRef[] = PROJECT_FIXTURES.map((project) => ({
+      projectId: project.id,
+      projectName: project.name,
+      blockingCount: getInboxItems(project.id).filter((item) => item.status === 'pending' && item.blocking).length,
+    }))
+      .filter((entry) => entry.blockingCount > 0)
+      .sort((a, b) => b.blockingCount - a.blockingCount);
+
+    const totalBlocking = byProject.reduce((sum, entry) => sum + entry.blockingCount, 0);
+    return delay({ available: true, totalBlocking, byProject }, LIST_INBOX_LATENCY_MS);
   }
 }

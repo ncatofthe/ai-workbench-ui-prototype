@@ -1,0 +1,310 @@
+.splitRow {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: row;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  gap: var(--space-4);
+}
+
+.splitColumn {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  gap: var(--space-4);
+}
+
+.splitChild {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Split gutters (R2.1 §10) — a thin, near-invisible line at rest so a
+   tiled composition reads as one shell, not a grid of bordered cards; a
+   generous invisible hit area (10px) around it so it's still easy to
+   grab without needing a thick permanent bar. Hover/focus brighten it;
+   active drag gets the accent color so the exact boundary being moved
+   is unambiguous. */
+.gutterVertical {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -6px;
+  width: 10px;
+  cursor: ew-resize;
+  z-index: 2;
+}
+
+.gutterHorizontal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 10px;
+  cursor: ns-resize;
+  z-index: 2;
+}
+
+.gutterVertical::before,
+.gutterHorizontal::before {
+  content: '';
+  position: absolute;
+  background: var(--color-border-subtle);
+  transition: background var(--motion-dock-duration) var(--ease-standard);
+}
+
+.gutterVertical::before {
+  top: 0;
+  bottom: 0;
+  left: 4px;
+  width: 1px;
+}
+
+.gutterHorizontal::before {
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 1px;
+}
+
+.gutterVertical:hover::before,
+.gutterVertical:focus-visible::before,
+.gutterHorizontal:hover::before,
+.gutterHorizontal:focus-visible::before {
+  background: var(--color-accent-primary);
+}
+
+.gutterVertical:focus-visible,
+.gutterHorizontal:focus-visible {
+  outline: none;
+}
+
+/* Per-panel surface alpha (Interaction & UX Systems Remediation §8) —
+   blends the opaque surface token with transparency via the SURFACE
+   background only. Text/icons inside keep their own full-opacity color
+   declarations untouched — this never uses the `opacity` CSS property,
+   which would fade content, not just the backdrop. */
+/* Interaction & UX Systems Remediation R1 §7 tried making `.leaf` a real
+   CSS container-query root for panel-size (not viewport-size)
+   responsiveness. R2 WITHDREW this after a confirmed Chromium paint bug
+   (container-type + flex-basis:0% split children ⇒ geometry-correct,
+   paint-empty content). R2.1 §4 replaces it with a `ResizeObserver`
+   -based classification instead (see use-panel-size-class.ts) — no CSS
+   containment involved, so this bug class doesn't apply to it. */
+.leaf {
+  --panel-surface-alpha: 1;
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-bg-surface-1) calc(var(--panel-surface-alpha) * 100%), transparent);
+  overflow: hidden;
+  animation: dockLeafAppear var(--motion-dock-duration) var(--ease-standard);
+}
+
+/* A short, restrained fade+settle when a leaf appears as the direct
+   result of a dock action (R2.1 §2F) — never a jumpy flash, never long.
+   `--motion-dock-duration` is 0ms under Minimal motion / OS
+   prefers-reduced-motion, which collapses this to a no-op automatically
+   (see tokens.css) — no separate reduced-motion branch needed here. */
+@keyframes dockLeafAppear {
+  from {
+    opacity: 0.4;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tabStrip {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 34px;
+  padding: 0 var(--space-8);
+  border-bottom: 1px solid var(--color-border-subtle);
+  flex-shrink: 0;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-8);
+  margin-top: 5px;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: background var(--motion-dock-duration) var(--ease-standard), color var(--motion-dock-duration) var(--ease-standard);
+}
+
+.tab:hover {
+  color: var(--color-text-primary);
+  background: var(--color-bg-surface-2);
+}
+
+.tabActive {
+  background: var(--color-bg-surface-2);
+  color: var(--color-text-primary);
+}
+
+.tabDropTarget {
+  box-shadow: inset 0 0 0 2px var(--color-accent-primary);
+}
+
+/* The tab actually being dragged stays put (no ghost-in-place jank) but
+   visibly dims — the real drag preview is the floating DragGhost, this
+   is just "this is the one currently moving" feedback (§2B/§2C). */
+.dragging {
+  opacity: 0.45;
+  cursor: grabbing;
+}
+
+.tab[data-locked],
+.header[data-locked] {
+  cursor: default;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  height: 34px;
+  padding: 0 var(--space-8) 0 var(--space-12);
+  border-bottom: 1px solid var(--color-border-subtle);
+  flex-shrink: 0;
+  box-sizing: border-box;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.title {
+  overflow: hidden;
+  min-width: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--fs-secondary);
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.moveMenu select {
+  height: 24px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface-2);
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  cursor: pointer;
+}
+
+.maximizeButton {
+  padding: 2px var(--space-8);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  cursor: pointer;
+}
+
+.maximizeButton:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+.body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panelContent {
+  height: 100%;
+  min-height: 0;
+}
+
+/* Live drop-zone preview (§5B, refined R2.1 §2D) — shown ONLY while a
+   panel is actively being dragged over this leaf's body, so the user
+   sees exactly what layout results (labeled in plain language, not just
+   a colored rectangle) before releasing the mouse. */
+.dropOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.dropZoneHighlight {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(56, 205, 227, 0.22);
+  border: 2px solid var(--color-accent-primary);
+  border-radius: var(--radius-sm);
+  transition: inset var(--motion-dock-duration) var(--ease-standard), width var(--motion-dock-duration) var(--ease-standard), height var(--motion-dock-duration) var(--ease-standard);
+}
+
+.dropZoneLabel {
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-canvas);
+  color: var(--color-accent-primary);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dropZone_left {
+  inset: 4px auto 4px 4px;
+  width: 40%;
+}
+
+.dropZone_right {
+  inset: 4px 4px 4px auto;
+  width: 40%;
+}
+
+.dropZone_top {
+  inset: 4px 4px auto 4px;
+  height: 40%;
+}
+
+.dropZone_bottom {
+  inset: auto 4px 4px 4px;
+  height: 40%;
+}
+
+.dropZone_center {
+  inset: 4px;
+}

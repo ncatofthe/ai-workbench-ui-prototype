@@ -1,13 +1,32 @@
 .studioShell {
   --studio-gap: var(--space-12);
-  --studio-timeline-height: 120px;
+  --studio-agent-flow-height: 200px;
+  --studio-flight-recorder-height: 110px;
 
   display: grid;
-  grid-template-columns: minmax(220px, 260px) minmax(0, 1fr) minmax(240px, 280px);
-  grid-template-rows: minmax(0, 1fr) var(--studio-timeline-height);
-  grid-template-areas: 'pulse workspace rail' 'timeline timeline timeline';
+  grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
+  /*
+   * R2 qualification fix: the dock-content row (pulse + workspace — i.e.
+   * every Preview/Code/Tests/Diff/Architecture/Docs/Artifacts panel) used
+   * to be `minmax(0, 1fr)` against Agent Flow/Flight Recorder's FIXED
+   * pixel heights. Docking any panel into the outer DockManager's bottom
+   * zone shrinks the height available to this whole grid; once it drops
+   * below Agent Flow + Flight Recorder's combined fixed height, `1fr`
+   * clamps to its 0 minimum — the entire dock content and the pulse card
+   * disappear with no scroll recovery, reproduced live with a real
+   * pointer drag at 1280x800 (a required Pilot breakpoint). The real
+   * workspace content is Pilot-critical; Agent Flow/Flight Recorder are
+   * supplementary, so THEY yield space first now, not the other way
+   * around.
+   */
+  grid-template-rows: minmax(160px, 1fr) minmax(0, var(--studio-agent-flow-height)) minmax(0, var(--studio-flight-recorder-height));
+  grid-template-areas:
+    'pulse workspace'
+    'agentflow agentflow'
+    'flightrecorder flightrecorder';
   gap: var(--studio-gap);
   height: 100%;
+  min-height: 0;
 }
 
 .pulse {
@@ -22,31 +41,38 @@
   min-height: 0;
 }
 
-.rail {
-  grid-area: rail;
+.agentFlow {
+  grid-area: agentflow;
   min-height: 0;
-  overflow: auto;
 }
 
-.timeline {
-  grid-area: timeline;
+.flightRecorder {
+  grid-area: flightrecorder;
   min-height: 0;
 }
 
 /*
-  Control Room: same 4 zones, tighter — never extra panels, per UI-3 spec
-  ("не добавлять лишние панели только чтобы Control выглядел мощнее").
-*/
+ * Control Room: same zones, richer Agent Flow/Flight Recorder detail —
+ * never extra panels just to look denser (Gate I spec).
+ */
 [data-density='control'] .studioShell {
   --studio-gap: var(--space-8);
-  --studio-timeline-height: 96px;
+  --studio-agent-flow-height: 240px;
+  --studio-flight-recorder-height: 180px;
+}
+
+/* Studio (default): compact Activity — see Gate I spec. */
+[data-density='studio'] .studioShell {
+  --studio-flight-recorder-height: 96px;
 }
 
 /*
-  Focus: Workspace is the only zone left. Pulse/Rail/Timeline carry no
-  unique reachable controls yet (UI-3 is a layout slice — everything in
-  them is a neutral placeholder), so hiding them loses no navigation.
-*/
+ * Focus: Workspace only. Chat is no longer part of this grid at all (see
+ * StudioShell.tsx header) — Focus hiding Pulse/Agent Flow/Flight Recorder
+ * here says nothing about Chat's own visibility, which DockManager
+ * controls independently (Chat stays visible in Focus, per Gate I §Part
+ * J: density and layout are separate axes).
+ */
 [data-density='focus'] .studioShell {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
@@ -54,7 +80,7 @@
 }
 
 [data-density='focus'] .pulse,
-[data-density='focus'] .rail,
-[data-density='focus'] .timeline {
+[data-density='focus'] .agentFlow,
+[data-density='focus'] .flightRecorder {
   display: none;
 }

@@ -17,7 +17,15 @@ export type ChangeType = 'added' | 'modified' | 'deleted';
 
 export type FileChangeActor = AgentRole | 'manual';
 
-export type OptionalFileChangeField = 'additions' | 'deletions' | 'workItem' | 'actorRole' | 'revisionFrom' | 'revisionTo' | 'impact';
+export type OptionalFileChangeField =
+  | 'additions'
+  | 'deletions'
+  | 'workItem'
+  | 'actorRole'
+  | 'revisionFrom'
+  | 'revisionTo'
+  | 'impact'
+  | 'evidenceRef';
 
 export interface FileChangeView {
   readonly id: string;
@@ -30,6 +38,15 @@ export interface FileChangeView {
   readonly revisionFrom?: string;
   readonly revisionTo?: string;
   readonly impact?: readonly string[];
+  /**
+   * Gate I Workspace Infrastructure, Part I: "review/evidence linkage" —
+   * an id into `EvidenceView`, exactly the same cross-reference pattern
+   * `TestRunView.evidenceRef` already uses. Never a computed/derived
+   * freshness value of its own — Diff doesn't re-state Evidence's
+   * status/freshness, it only points at it (see EvidenceView.ts for the
+   * one real source of that fact).
+   */
+  readonly evidenceRef?: string;
   readonly unavailableFields: readonly OptionalFileChangeField[];
 }
 

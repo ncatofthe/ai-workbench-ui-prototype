@@ -78,7 +78,7 @@
 .routingNote {
   margin-top: var(--space-8);
   padding: var(--space-8) var(--space-12);
-  border-left: 2px solid var(--color-accent-cyan);
+  border-left: 2px solid var(--color-accent-primary);
   background: rgba(56, 205, 227, 0.05);
   color: var(--color-text-secondary);
   font-size: var(--fs-meta);

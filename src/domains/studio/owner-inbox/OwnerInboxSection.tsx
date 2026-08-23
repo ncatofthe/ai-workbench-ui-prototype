@@ -24,19 +24,21 @@ export interface OwnerInboxSectionProps {
 export function OwnerInboxSection({ projectId }: OwnerInboxSectionProps) {
   const query = useOwnerInboxQuery(projectId);
   const resolveMutation = useResolveOwnerInboxMutation(projectId);
-  const { openInboxItemId, consumeOpenInboxItem, requestDraftPrefill } = useStudioPanelBridge();
+  const { openSurfaceRequest, consumeOpenSurface, requestDraftPrefill } = useStudioPanelBridge();
   const [selectedItem, setSelectedItem] = useState<OwnerInboxItemView | null>(null);
 
   const pending = query.data ? pendingItems(query.data) : [];
 
-  // Chat's "[Открыть решение]" sets openInboxItemId; once the list is
-  // loaded, look the item up and open its real Drawer here.
+  // Chat's "[Открыть решение]" (or any other caller) emits an
+  // `OpenSurfaceRequest{kind:'owner-inbox'}` (Gate I, contracts/open-
+  // surface.ts) — once the list is loaded, look the item up and open its
+  // real Drawer here.
   useEffect(() => {
-    if (!openInboxItemId || !query.data) return;
-    const item = query.data.find((entry) => entry.id === openInboxItemId);
+    if (!openSurfaceRequest || openSurfaceRequest.kind !== 'owner-inbox' || !query.data) return;
+    const item = query.data.find((entry) => entry.id === openSurfaceRequest.id);
     if (item) setSelectedItem(item);
-    consumeOpenInboxItem();
-  }, [openInboxItemId, query.data, consumeOpenInboxItem]);
+    consumeOpenSurface();
+  }, [openSurfaceRequest, query.data, consumeOpenSurface]);
 
   function handleDiscuss(item: OwnerInboxItemView) {
     requestDraftPrefill(`Re: «${item.title}» — `);

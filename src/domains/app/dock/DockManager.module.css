@@ -1,0 +1,123 @@
+.manager {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'left center right'
+    'bottom bottom bottom';
+  gap: var(--space-12);
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* R2.1 critical fix — see DockManager.tsx's header comment. An empty
+   zone's drop invitation during a drag renders as an ABSOLUTE overlay,
+   never a real grid child, specifically so it can never resize the
+   grid's `auto` left/right columns and shift the center content
+   underneath an in-progress gesture. */
+.emptyOverlayLeft,
+.emptyOverlayRight,
+.emptyOverlayBottom {
+  position: absolute;
+  z-index: 5;
+}
+
+.emptyOverlayLeft {
+  top: 0;
+  bottom: var(--space-12);
+  left: 0;
+  width: 140px;
+}
+
+.emptyOverlayRight {
+  top: 0;
+  bottom: var(--space-12);
+  right: 0;
+  width: 140px;
+}
+
+.emptyOverlayBottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 90px;
+}
+
+.left {
+  grid-area: left;
+  min-height: 0;
+}
+
+.center {
+  grid-area: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.right {
+  grid-area: right;
+  min-height: 0;
+}
+
+.bottom {
+  grid-area: bottom;
+  min-height: 0;
+}
+
+/* R2.1 §2G — while a drag is active anywhere in the shell, the pointer
+   reads as "grabbing" everywhere, not just over the dragged element
+   (pointer capture means hover states elsewhere would otherwise look
+   idle/wrong during a drag). */
+.manager[data-dragging] {
+  cursor: grabbing;
+}
+
+.manager[data-dragging] * {
+  cursor: grabbing !important;
+}
+
+.maximized {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface-1);
+  overflow: hidden;
+}
+
+.maximizedHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-8) var(--space-12);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.maximizedTitle {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-secondary);
+  font-weight: 650;
+}
+
+.restoreButton {
+  padding: 4px var(--space-12);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+}
+
+.restoreButton:hover {
+  border-color: var(--color-accent-primary);
+}
+
+.maximizedBody {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}

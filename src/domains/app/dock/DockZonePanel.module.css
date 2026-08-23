@@ -1,0 +1,82 @@
+.zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.zoneBody {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.collapseButton {
+  position: absolute;
+  top: var(--space-8);
+  right: var(--space-8);
+  z-index: 4;
+}
+
+.handleVertical {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -4px;
+  width: 8px;
+  cursor: ew-resize;
+  z-index: 5;
+}
+
+.handleHorizontal {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  cursor: ns-resize;
+  z-index: 5;
+}
+
+.handleVertical:hover,
+.handleVertical:focus-visible,
+.handleHorizontal:hover,
+.handleHorizontal:focus-visible {
+  background: rgba(56, 205, 227, 0.15);
+}
+
+.collapsed {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 44px;
+  padding-top: var(--space-8);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface-1);
+}
+
+/* Drop invitation for a currently-empty zone (§5's "drag Terminal under
+   Chat" when Chat's zone starts with nothing docked below it) — only
+   rendered while a drag is actually in progress, see DockZonePanel.tsx. */
+.emptyDropZone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 120px;
+  min-height: 60px;
+  box-sizing: border-box;
+  border: 2px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--color-bg-canvas);
+}

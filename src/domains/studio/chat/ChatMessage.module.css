@@ -46,7 +46,7 @@
 }
 
 .target {
-  color: var(--color-accent-cyan);
+  color: var(--color-accent-primary);
   font-size: var(--fs-meta);
 }
 
@@ -97,18 +97,4 @@
   color: var(--color-state-warning);
   font-size: var(--fs-meta);
   font-weight: 600;
-}
-
-.openDecision {
-  margin-top: var(--space-8);
-  padding: 4px var(--space-8);
-  border: 1px solid rgba(241, 184, 75, 0.4);
-  border-radius: var(--radius-sm);
-  color: var(--color-state-warning);
-  font-size: var(--fs-meta);
-  font-weight: 650;
-}
-
-.openDecision:hover {
-  background: rgba(241, 184, 75, 0.08);
 }

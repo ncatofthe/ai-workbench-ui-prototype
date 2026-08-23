@@ -1,0 +1,147 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding: var(--space-8) var(--space-16);
+  border-bottom: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-surface-2);
+}
+
+/* Interaction & UX Systems Remediation R2.1 §5 — measured via
+   ResizeObserver, not viewport width. Below ~360px the toolbar's two
+   groups wrap onto their own rows instead of compressing into
+   overlapping text (the action button label itself also shortens in
+   PreviewPanel.tsx at this width). */
+[data-panel-width='narrow'] .toolbar {
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  padding: var(--space-8);
+}
+
+.viewportGroup {
+  display: flex;
+  gap: 2px;
+}
+
+.viewportButton {
+  padding: var(--space-4) var(--space-12);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+}
+
+.viewportButton:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-secondary);
+}
+
+.viewportButtonActive {
+  border-color: var(--color-accent-primary);
+  color: var(--color-text-primary);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.actionButton {
+  padding: var(--space-4) var(--space-12);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+}
+
+.actionButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.stage {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: var(--space-24);
+  overflow: auto;
+  background: var(--color-bg-canvas);
+}
+
+.frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface-1);
+  transition: max-width var(--duration-base) var(--ease-standard);
+}
+
+.frame_desktop {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.frame_tablet {
+  max-width: 620px;
+  max-height: 820px;
+}
+
+.frame_mobile {
+  max-width: 360px;
+  max-height: 720px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame {
+    transition-duration: 0.01ms;
+  }
+}
+
+.frameBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  max-width: 320px;
+  padding: var(--space-24);
+  text-align: center;
+}
+
+.badge {
+  padding: var(--space-4) var(--space-12);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.title {
+  color: var(--color-text-primary);
+  font-size: var(--fs-body-lg);
+  font-weight: 620;
+}
+
+.description {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-secondary);
+  line-height: 1.55;
+}

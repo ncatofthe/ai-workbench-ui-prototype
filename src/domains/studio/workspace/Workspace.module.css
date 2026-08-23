@@ -1,8 +1,23 @@
+/**
+ * Interaction & UX Systems Remediation R2 — this used to be a fixed
+ * `40px header row + flexible content row` CSS grid, sized for the old
+ * `WorkspaceTabs` (a separate, always-40px tab strip) +
+ * `WorkspacePanel` pair. `StudioDockWorkspace` renders a single
+ * `LayoutNodeRenderer` child now, which owns and sizes its OWN header/
+ * tab-strip per leaf (it can have zero, one, or several after
+ * splitting) — a fixed 40px outer row doesn't apply anymore and was
+ * silently squashing all of center's real content into a ~5px sliver
+ * (found via real pointer-drag verification, not assumed: a leaf's
+ * `.body` reported full-looking text content via the DOM but a
+ * `getBoundingClientRect().height` of ~5px). Plain full-height flex
+ * fixes it — `LayoutNodeRenderer`'s own `.leaf`/`.body` CSS already
+ * handles internal sizing correctly on its own.
+ */
 .workspace {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 40px minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   height: 100%;
+  min-height: 0;
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-lg);
   background: var(--color-bg-surface-1);

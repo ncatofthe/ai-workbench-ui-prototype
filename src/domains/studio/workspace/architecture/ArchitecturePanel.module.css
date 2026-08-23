@@ -1,0 +1,6 @@
+.panel {
+  height: 100%;
+  min-height: 0;
+  padding: var(--space-24);
+  overflow: auto;
+}

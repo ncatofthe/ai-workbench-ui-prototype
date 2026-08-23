@@ -57,6 +57,16 @@ export const PROJECT_STATUSES: readonly ProjectStatus[] = [
 /** Local execution profile, shown as a small badge — not runtime/provider/model detail. */
 export type ExecutionMode = 'local' | 'hybrid';
 
+/**
+ * Gate I Core Product Screens, Part A: the UI should be *designed for*
+ * these future project types, but no current fixture/backend fact
+ * populates this field — every project fixture lists 'projectType' in
+ * `unavailableFields`. Kept unrendered on ProjectCard for now (avoids a
+ * permanently-"Недоступно" line cluttering every card); the type exists
+ * so a real adapter has a place to put this the moment it's known.
+ */
+export type ProjectType = 'OWN_PRODUCT' | 'CLIENT_PROJECT' | 'INTERNAL_TOOL' | 'MAINTENANCE' | 'RESEARCH' | 'SELF_DEVELOPMENT';
+
 export interface WorkItemsSummary {
   readonly total: number;
   readonly done: number;
@@ -82,7 +92,8 @@ export type OptionalProjectField =
   | 'ownerAttention'
   | 'blockers'
   | 'activeAgents'
-  | 'lastActivityAt';
+  | 'lastActivityAt'
+  | 'projectType';
 
 export interface StudioProjectView {
   readonly id: string;
@@ -100,6 +111,9 @@ export interface StudioProjectView {
   readonly executionMode?: ExecutionMode;
   readonly workItems?: WorkItemsSummary;
   readonly acceptance?: AcceptanceSummary;
+
+  /** See `ProjectType`'s doc comment — never populated by current fixtures/adapter. */
+  readonly projectType?: ProjectType;
 
   /**
    * A lightweight, potentially-stale hint for portfolio-list contexts

@@ -48,6 +48,25 @@
   font-family: var(--font-mono);
 }
 
+/* Interaction & UX Systems Remediation R2.1 §5 — measured via
+   ResizeObserver on TestsPanel's own root, not viewport width. Below
+   ~360px, the row can't fit title+badge+freshness+summary+duration on
+   one line and stay readable — summary/duration (the least essential at
+   a glance; the badge/status stays visible) wrap onto their own line
+   instead of truncating into nothing. */
+[data-panel-width='narrow'] .header {
+  flex-wrap: wrap;
+}
+
+[data-panel-width='narrow'] .summary {
+  flex-basis: 100%;
+  order: 1;
+}
+
+[data-panel-width='narrow'] .duration {
+  order: 2;
+}
+
 .details {
   display: flex;
   flex-direction: column;

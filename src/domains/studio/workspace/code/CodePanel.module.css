@@ -1,0 +1,105 @@
+.panel {
+  display: grid;
+  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+}
+
+/* Interaction & UX Systems Remediation R2.1 §5 — measured via
+   ResizeObserver on the panel's own root, not viewport width. A narrow
+   docked Code panel (below ~360px) can't fit a fixed 180px+ file column
+   beside an editor and stay usable — stack the file list above the
+   editor area instead of horizontally compressing both into
+   illegibility. */
+[data-panel-width='narrow'].panel {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(120px, 40%) minmax(0, 1fr);
+}
+
+[data-panel-width='narrow'] .tree {
+  border-right: none;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.tree {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-surface-2);
+}
+
+.treeHeader {
+  padding: var(--space-8) var(--space-12);
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.treeBody {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-16) var(--space-12);
+  overflow: auto;
+}
+
+.treeEmpty {
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+  margin-bottom: var(--space-12);
+}
+
+.changeList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+.changeRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.changePath {
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.changeMeta {
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+}
+
+.editorArea {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.tabStrip {
+  height: 34px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-surface-2);
+}
+
+.editorBody {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: var(--space-24);
+  overflow: auto;
+}

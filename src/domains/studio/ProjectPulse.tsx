@@ -5,6 +5,8 @@ import { statusLabel, statusTone } from '../projects/project-status';
 import { formatLastActivity } from '../projects/format';
 import { useOwnerInboxQuery } from './owner-inbox/useOwnerInboxQuery';
 import { ownerAttentionLevel, pendingItems } from './owner-inbox/owner-inbox-selectors';
+import { useProjectAgentsQuery } from './agents/useProjectAgentsQuery';
+import { activeWorkItems } from './project-pulse-selectors';
 import styles from './ProjectPulse.module.css';
 
 export interface ProjectPulseProps {
@@ -33,6 +35,8 @@ const OWNER_ATTENTION_LABEL: Record<ReturnType<typeof ownerAttentionLevel>, stri
  */
 export function ProjectPulse({ project }: ProjectPulseProps) {
   const inboxQuery = useOwnerInboxQuery(project.id);
+  const agentsQuery = useProjectAgentsQuery(project.id);
+  const activeItems = agentsQuery.data ? activeWorkItems(agentsQuery.data) : [];
 
   // Loading → render nothing for this field yet (never a guessed value).
   // Error → an explicit "Недоступно", reusing Field's existing null-value
@@ -80,6 +84,20 @@ export function ProjectPulse({ project }: ProjectPulseProps) {
             label="Acceptance"
             value={project.acceptance ? `${project.acceptance.satisfied} / ${project.acceptance.total}` : null}
           />
+        </div>
+      )}
+
+      {activeItems.length > 0 && (
+        <div className={styles.section}>
+          <span className={styles.sectionLabel}>Active Work</span>
+          <ul className={styles.workItemList}>
+            {activeItems.map((item) => (
+              <li key={item.id} className={styles.workItemRow}>
+                <span className={styles.workItemId}>#{item.id}</span>
+                <span className={styles.workItemTitle}>{item.title}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 

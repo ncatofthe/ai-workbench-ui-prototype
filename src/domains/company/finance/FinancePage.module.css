@@ -1,0 +1,54 @@
+.statusBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  border: 1px solid var(--color-state-warning);
+  border-radius: var(--radius-lg);
+  background: rgba(241, 184, 75, 0.08);
+}
+
+.statusBadge {
+  align-self: flex-start;
+  padding: 2px var(--space-8);
+  border: 1px solid var(--color-state-warning);
+  border-radius: var(--radius-full);
+  color: var(--color-state-warning);
+  font-size: var(--fs-meta);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+.principle {
+  max-width: 680px;
+  color: var(--color-text-secondary);
+  font-size: var(--fs-secondary);
+  line-height: 1.6;
+}
+
+.principle strong {
+  color: var(--color-text-primary);
+}
+
+.pipelinePreview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface-1);
+}
+
+.pipelineTitle {
+  color: var(--color-text-primary);
+  font-size: var(--fs-body);
+  font-weight: 620;
+}
+
+.pipelineNote {
+  max-width: 640px;
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  line-height: 1.5;
+}

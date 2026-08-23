@@ -27,6 +27,12 @@
   letter-spacing: 0.04em;
 }
 
+/* Interaction & UX Systems Remediation R2.1 §5 — measured via
+   ResizeObserver on DiffPanel's own root, not viewport width. */
+[data-panel-width='narrow'] .top {
+  flex-wrap: wrap;
+}
+
 .meta {
   display: flex;
   flex-wrap: wrap;
@@ -85,4 +91,12 @@
   border-radius: var(--radius-full);
   color: var(--color-text-secondary);
   font-size: var(--fs-meta);
+}
+
+.evidenceRef {
+  display: block;
+  margin-top: var(--space-8);
+  color: var(--color-text-muted);
+  font-size: var(--fs-meta);
+  font-family: var(--font-mono);
 }

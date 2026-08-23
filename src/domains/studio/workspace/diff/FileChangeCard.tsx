@@ -47,6 +47,10 @@ export function FileChangeCard({ change }: FileChangeCardProps) {
           ))}
         </div>
       )}
+
+      {isFileChangeFieldAvailable(change, 'evidenceRef') && change.evidenceRef && (
+        <span className={styles.evidenceRef}>Evidence: {change.evidenceRef}</span>
+      )}
     </div>
   );
 }

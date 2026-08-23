@@ -10,6 +10,19 @@
     2. The type scale floors at 11px (metadata). The prototype went down to
        5-7px for secondary labels in places, which is not reliably readable.
 
+  Gate I Dense Product Completion, Part T/U/V — theme mechanism. `:root`
+  is the default theme ("Graphite", unchanged from every prior phase).
+  Other themes are `[data-theme="…"]` attribute overrides of the SAME
+  token names — no second stylesheet, no duplicated component CSS
+  (Part U: "do not duplicate complete CSS files per theme"). `[data-theme]`
+  is set by `app/PreferencesProvider.tsx`. Accent is a genuinely separate
+  axis (Part V): `--color-accent-primary` is what active/focus/primary-
+  button chrome actually uses; `[data-accent="violet"]` repoints it
+  without touching theme. Status colors (`--color-state-*`) and role
+  colors (`--color-role-*`) are NEVER touched by accent — they stay
+  semantically fixed in every theme so a danger badge is always
+  recognizably danger.
+
   This file holds ONLY tokens (custom properties). Base element styling and
   resets live in styles/globals.css.
 */
@@ -17,7 +30,7 @@
 :root {
   color-scheme: dark;
 
-  /* Surfaces */
+  /* Surfaces — Graphite (default) */
   --color-bg-canvas: #070b10;
   --color-bg-surface-1: #0b1118;
   --color-bg-surface-2: #0e1620;
@@ -30,17 +43,18 @@
   --color-text-secondary: #a2b0bf;
   --color-text-muted: #7c8da0; /* was #667789 (~4.3:1) — now ~5.4:1 on canvas */
 
-  /* Accents */
+  /* Accents — two named hues; --color-accent-primary is the one axis `data-accent` moves */
   --color-accent-cyan: #38cde3;
   --color-accent-violet: #a778ff;
+  --color-accent-primary: var(--color-accent-cyan);
 
-  /* State */
+  /* State — fixed semantics, never remapped by theme or accent */
   --color-state-success: #43d38d;
   --color-state-warning: #f1b84b;
   --color-state-danger: #f06565;
   --color-state-info: #56a8ff;
 
-  /* Role colors — reserved for future agent/role UI; not used by UI-0 */
+  /* Role colors — fixed semantics, never remapped by theme or accent */
   --color-role-architect: #a778ff;
   --color-role-backend: #38cde3;
   --color-role-frontend: #dc67b8;
@@ -71,6 +85,14 @@
   --duration-fast: 120ms;
   --duration-base: 180ms;
 
+  /* Interaction & UX Systems Remediation, §11 — real 3-tier duration for
+     the NEW truthful-motion surfaces this phase adds (dock drop-zone
+     preview, split insertion, tab move, workspace maximize/restore).
+     Keyed off `data-motion` (AppShell.tsx), independent of the older
+     boolean `[data-reduced-motion]` kill-switch, which still separately
+     zeroes every animation/transition duration app-wide when set. */
+  --motion-dock-duration: 180ms;
+
   /* Type family — safe system stack, nothing downloaded */
   --font-sans: Inter, Geist, "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
@@ -84,7 +106,161 @@
   --fs-meta: 11px;       /* metadata floor, never smaller */
   --fs-mono: 13px;       /* 12.5-13.5 */
 
+  /* Background layer (Part W) — cosmetic view state, opacity/blur/dim/saturation applied by app/Background.tsx */
+  --background-opacity: 0;
+  --background-blur: 0px;
+  --background-dim: 0;
+  --background-saturation: 1;
+
+  /* Gate I Full UI Qualification, Finding F-02 (P2, fixed): the TopBar's
+     translucent/blurred chrome needs its own per-theme token — it was
+     hardcoded to a dark rgba() before, which stayed dark under every
+     theme including Light. */
+  --color-chrome-translucent: rgba(8, 13, 19, 0.94);
+
+  /* Gate I Full UI Qualification, Finding F-03 (P2, fixed): the primary/
+     hover button treatment was hardcoded hex, so it stayed dark-navy
+     under Light theme too. These preserve the exact original Graphite
+     values (pixel-identical here) and get real overrides in Light/System. */
+  --color-button-hover-bg: #14202b;
+  --color-button-hover-border: #3b5368;
+  --color-button-primary-bg: #12333c;
+  --color-button-primary-border: rgba(56, 205, 227, 0.42);
+  --color-button-primary-text: #d9fbff;
+  --color-button-primary-bg-hover: #174550;
+
+  /* Gate I Full UI Qualification, Finding F-04 (P2, fixed): the active
+     nav-item highlight was a hardcoded dark-teal gradient. */
+  --color-nav-active-bg: linear-gradient(90deg, rgba(25, 71, 84, 0.5), rgba(14, 30, 39, 0.4));
+
   font-family: var(--font-sans);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+}
+
+/* Midnight — deeper, more saturated blue-black. */
+[data-theme='midnight'] {
+  --color-bg-canvas: #05060f;
+  --color-bg-surface-1: #090b18;
+  --color-bg-surface-2: #0d1120;
+  --color-bg-surface-3: #12192c;
+  --color-border-subtle: #1a2038;
+  --color-border-strong: #262f4d;
+  --color-text-primary: #e8ebf5;
+  --color-text-secondary: #a3aac2;
+  --color-text-muted: #7d84a0;
+  --color-chrome-translucent: rgba(5, 6, 15, 0.94);
+}
+
+/* Carbon — neutral warm-gray black, no blue/cyan tint in the surfaces themselves. */
+[data-theme='carbon'] {
+  --color-bg-canvas: #0a0a0a;
+  --color-bg-surface-1: #0f0f0f;
+  --color-bg-surface-2: #141414;
+  --color-bg-surface-3: #1a1a1a;
+  --color-border-subtle: #262626;
+  --color-border-strong: #363636;
+  --color-text-primary: #ededed;
+  --color-text-secondary: #a8a8a8;
+  --color-text-muted: #838383;
+  --color-chrome-translucent: rgba(10, 10, 10, 0.94);
+}
+
+/* Light — real light mode. Accent/state/role colors darken for AA contrast on white surfaces. */
+[data-theme='light'] {
+  color-scheme: light;
+  --color-bg-canvas: #f3f5f7;
+  --color-bg-surface-1: #ffffff;
+  --color-bg-surface-2: #eef1f4;
+  --color-bg-surface-3: #e3e8ec;
+  --color-border-subtle: #dbe1e7;
+  --color-border-strong: #c1cad2;
+  --color-text-primary: #10161c;
+  --color-text-secondary: #3d4a56;
+  --color-text-muted: #5c6975;
+
+  --color-accent-cyan: #06809a;
+  --color-accent-violet: #6d28d9;
+  --color-accent-primary: var(--color-accent-cyan);
+
+  --color-state-success: #15803d;
+  --color-state-warning: #92610a;
+  --color-state-danger: #b91c1c;
+  --color-state-info: #1d5fb0;
+
+  --color-role-architect: #6d28d9;
+  --color-role-backend: #06809a;
+  --color-role-frontend: #a3216f;
+  --color-role-browser: #157a5e;
+
+  --color-chrome-translucent: rgba(255, 255, 255, 0.85);
+
+  --color-button-hover-bg: #eef4f6;
+  --color-button-hover-border: #b9c6cf;
+  --color-button-primary-bg: #e3f4f8;
+  --color-button-primary-border: rgba(6, 128, 154, 0.45);
+  --color-button-primary-text: #06515e;
+  --color-button-primary-bg-hover: #d3edf2;
+
+  --color-nav-active-bg: linear-gradient(90deg, rgba(6, 128, 154, 0.14), rgba(6, 128, 154, 0.05));
+}
+
+/* System — follows the OS. Dark stays the unguarded :root default; only the light branch needs an override. */
+@media (prefers-color-scheme: light) {
+  [data-theme='system'] {
+    color-scheme: light;
+    --color-bg-canvas: #f3f5f7;
+    --color-bg-surface-1: #ffffff;
+    --color-bg-surface-2: #eef1f4;
+    --color-bg-surface-3: #e3e8ec;
+    --color-border-subtle: #dbe1e7;
+    --color-border-strong: #c1cad2;
+    --color-text-primary: #10161c;
+    --color-text-secondary: #3d4a56;
+    --color-text-muted: #5c6975;
+
+    --color-accent-cyan: #06809a;
+    --color-accent-violet: #6d28d9;
+    --color-accent-primary: var(--color-accent-cyan);
+
+    --color-state-success: #15803d;
+    --color-state-warning: #92610a;
+    --color-state-danger: #b91c1c;
+    --color-state-info: #1d5fb0;
+
+    --color-role-architect: #6d28d9;
+    --color-role-backend: #06809a;
+    --color-role-frontend: #a3216f;
+    --color-role-browser: #157a5e;
+
+    --color-chrome-translucent: rgba(255, 255, 255, 0.85);
+
+  --color-button-hover-bg: #eef4f6;
+  --color-button-hover-border: #b9c6cf;
+  --color-button-primary-bg: #e3f4f8;
+  --color-button-primary-border: rgba(6, 128, 154, 0.45);
+  --color-button-primary-text: #06515e;
+  --color-button-primary-bg-hover: #d3edf2;
+
+  --color-nav-active-bg: linear-gradient(90deg, rgba(6, 128, 154, 0.14), rgba(6, 128, 154, 0.05));
+  }
+}
+
+/* Accent (Part V) — orthogonal to theme, never touches state/role tokens. */
+[data-accent='violet'] {
+  --color-accent-primary: var(--color-accent-violet);
+}
+
+/* Motion tiering (Interaction & UX Systems Remediation §11) — orthogonal
+   to theme/accent. `full` keeps the base --duration-base value (unset
+   here on purpose). OS-level prefers-reduced-motion and the in-app
+   `minimal` override both still separately zero every duration
+   app-wide (globals.css) — this token only tunes the NEW dock/workspace
+   motion's speed, it does not turn it off by itself. */
+[data-motion='moderate'] {
+  --motion-dock-duration: 100ms;
+}
+
+[data-motion='minimal'] {
+  --motion-dock-duration: 0ms;
 }

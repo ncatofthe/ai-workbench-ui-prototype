@@ -4,6 +4,7 @@ import { availableFilters, filterChanges } from './diff-selectors';
 import type { DiffFilter } from './diff-selectors';
 import { actorLabel } from './diff-presentation';
 import { FileChangeCard } from './FileChangeCard';
+import { usePanelSizeClass } from '../../../app/use-panel-size-class';
 import styles from './DiffPanel.module.css';
 
 export interface DiffPanelProps {
@@ -18,12 +19,13 @@ function filterLabel(filter: DiffFilter): string {
 export function DiffPanel({ projectId }: DiffPanelProps) {
   const query = useFileChangesQuery(projectId);
   const [filter, setFilter] = useState<DiffFilter>('all');
+  const [sizeRef, sizeClass] = usePanelSizeClass<HTMLDivElement>();
 
   const filters = query.data ? availableFilters(query.data) : ['all' as const];
   const visible = query.data ? filterChanges(query.data, filter) : [];
 
   return (
-    <div className={styles.panel}>
+    <div ref={sizeRef} className={styles.panel} data-panel-width={sizeClass.width}>
       {query.isError && (
         <div className={styles.errorNotice} role="alert">
           <span>Не удалось загрузить изменения.</span>

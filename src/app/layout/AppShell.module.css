@@ -19,6 +19,14 @@
   --shell-content-padding: var(--space-16);
 }
 
+/* Gate I Dense Product Completion, Part W: only the shell's own canvas
+   layer (gaps between opaque sidebar/topbar/panels) needs to turn
+   transparent for BackgroundLayer to show through — every panel keeps
+   its own solid --color-bg-surface-* background regardless. */
+.shell[data-has-background] {
+  background: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .shell {
     transition-duration: 0.01ms;
@@ -35,6 +43,21 @@
 .routeOutlet {
   min-width: 0;
   min-height: 0;
-  overflow: auto;
+  overflow: hidden;
   padding: var(--shell-content-padding);
+}
+
+/*
+ * Gate I: this used to be the direct page-content container (overflow:
+ * auto). DockManager now sits here instead, and owns its own internal
+ * scrolling per zone — see DockManager.module.css / DockZonePanel.module.css
+ * — so this wrapper stays bounded (overflow: hidden) rather than growing
+ * past the shell and double-scrolling.
+ */
+.centerSurface {
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
 }

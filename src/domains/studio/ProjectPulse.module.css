@@ -79,3 +79,28 @@
 .fieldValueWarn {
   color: var(--color-state-warning);
 }
+
+.workItemList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.workItemRow {
+  display: flex;
+  gap: var(--space-8);
+  font-size: var(--fs-secondary);
+}
+
+.workItemId {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+}
+
+.workItemTitle {
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

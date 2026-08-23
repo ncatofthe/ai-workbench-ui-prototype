@@ -17,8 +17,8 @@
 }
 
 .button:hover {
-  border-color: #3b5368;
-  background: #14202b;
+  border-color: var(--color-button-hover-border);
+  background: var(--color-button-hover-bg);
 }
 
 .button:disabled {
@@ -32,14 +32,14 @@
 }
 
 .primary {
-  border-color: rgba(56, 205, 227, 0.42);
-  background: #12333c;
-  color: #d9fbff;
+  border-color: var(--color-button-primary-border);
+  background: var(--color-button-primary-bg);
+  color: var(--color-button-primary-text);
 }
 
 .primary:hover:not(:disabled) {
-  background: #174550;
-  border-color: var(--color-accent-cyan);
+  background: var(--color-button-primary-bg-hover);
+  border-color: var(--color-accent-primary);
 }
 
 .secondary {

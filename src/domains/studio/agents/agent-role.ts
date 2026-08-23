@@ -13,6 +13,9 @@ const ROLE_META: Record<AgentRole, { label: string; colorVar: string }> = {
   qa: { label: 'QA', colorVar: 'var(--color-role-browser)' },
 };
 
+/** The closed set of roles this prototype models — reused by the Agents/Roles catalog page. */
+export const AGENT_ROLES: readonly AgentRole[] = ['architect', 'backend', 'frontend', 'qa'];
+
 export function roleLabel(role: AgentRole): string {
   return ROLE_META[role].label;
 }

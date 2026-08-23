@@ -80,13 +80,13 @@
 }
 
 .optionInput:checked + .optionLabel {
-  border-color: var(--color-accent-cyan);
+  border-color: var(--color-accent-primary);
   background: rgba(56, 205, 227, 0.08);
   color: var(--color-text-primary);
 }
 
 .optionInput:focus-visible + .optionLabel {
-  outline: 2px solid var(--color-accent-cyan);
+  outline: 2px solid var(--color-accent-primary);
   outline-offset: 2px;
 }
 

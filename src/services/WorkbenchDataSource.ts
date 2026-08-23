@@ -3,6 +3,8 @@ import type { IntakeSourceType, ProjectIntakeDraft } from '../view-models/Projec
 import type { ProjectIntakeAnalysisView } from '../view-models/ProjectBrief';
 import type { PreflightView } from '../view-models/Preflight';
 import type { AgentActivityView } from '../view-models/AgentActivityView';
+import type { AgentRosterEntryView } from '../view-models/AgentRosterEntryView';
+import type { RuntimeCatalogEntryView } from '../view-models/RuntimeCatalogEntryView';
 import type { SendStudioMessageRequest, StudioChatMessageView } from '../view-models/StudioChat';
 import type { OwnerInboxDecision, OwnerInboxItemView } from '../view-models/OwnerInboxItem';
 import type { EvidenceView } from '../view-models/EvidenceView';
@@ -10,6 +12,7 @@ import type { ReviewDecision, ReviewItemView } from '../view-models/ReviewItem';
 import type { RiskView } from '../view-models/RiskView';
 import type { TestRunView } from '../view-models/TestRunView';
 import type { FileChangeView } from '../view-models/FileChangeView';
+import type { PortfolioAttentionSummaryView } from '../view-models/PortfolioAttention';
 
 /**
  * The single boundary between UI components and "where project data comes
@@ -77,6 +80,27 @@ export interface WorkbenchDataSource {
   listProjectAgents(projectId: string): Promise<AgentActivityView[]>;
 
   /**
+   * Gate I Core Product Screens — the global roster for Agents/Team,
+   * Agents/Roles and Agents/Runtimes. NOT a second truth source: a real
+   * adapter would assemble this by combining `listProjects()` with
+   * `listProjectAgents(id)` per project (exactly what
+   * MockWorkbenchDataSource does) — there is no independent
+   * "global agents" backend concept, only project-scoped teams viewed
+   * together. Same read-only, no-CRUD boundary as `listProjectAgents`.
+   */
+  listAgentRoster(): Promise<AgentRosterEntryView[]>;
+
+  /**
+   * Gate I Backend Cutover — real, authoritative runtime catalog (see
+   * RuntimeCatalogEntryView.ts). The Mock implementation derives this
+   * from the same roster fixtures it always used (preserving prior
+   * behavior for local dev); the Api implementation calls the real
+   * `GET /api/agent-runtimes` projection directly — a genuinely different,
+   * richer source, not just a mock-compatible stub.
+   */
+  listAgentRuntimes(): Promise<RuntimeCatalogEntryView[]>;
+
+  /**
    * Studio Chat is a communication/control channel, never a Source of
    * Truth — see StudioChat.ts header. `sendStudioMessage` returns a
    * mock-interpreted reply and, only when the content genuinely reads as
@@ -135,4 +159,13 @@ export interface WorkbenchDataSource {
    */
   listProjectTestRuns(projectId: string): Promise<TestRunView[]>;
   listProjectFileChanges(projectId: string): Promise<FileChangeView[]>;
+
+  /**
+   * Portfolio-wide blocking-decision aggregate (Interaction & UX Systems
+   * Remediation, F-05 fix) — the ONLY honest source for a global
+   * owner-attention signal. Never derived by the UI from a single
+   * project's `listProjectOwnerInboxItems`; a datasource without a real
+   * aggregate must return `{ available: false }`, not a fabricated zero.
+   */
+  listPortfolioBlockingDecisions(): Promise<PortfolioAttentionSummaryView>;
 }
